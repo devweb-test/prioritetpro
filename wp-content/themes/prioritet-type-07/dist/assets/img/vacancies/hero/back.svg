@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1600" height="722.4" viewBox="0 0 1600 722.4" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="&#208;&#159;&#209;&#128;&#209;&#143;&#208;&#188;&#208;&#190;&#209;&#131;&#208;&#179;&#208;&#190;&#208;&#187;&#209;&#140;&#208;&#189;&#208;&#184;&#208;&#186; 4 &#208;&#186;&#208;&#190;&#208;&#191;&#208;&#184;&#209;&#143; 5">
+<use xlink:href="#stroke0_0_26" fill="#810000"/>
+<use xlink:href="#stroke0_0_26" fill="url(#paint0_linear_0_26)" fill-opacity="0.4"/>
+<use xlink:href="#stroke0_0_26" fill="url(#paint1_linear_0_26)" fill-opacity="0.5"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_26" x1="1259.17" y1="-296.472" x2="585.353" y2="551.922" gradientUnits="userSpaceOnUse">
+<stop stop-color="#661A1A" stop-opacity="0.03"/>
+<stop offset="0.865385"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_26" x1="800" y1="722.4" x2="800" y2="0" gradientUnits="userSpaceOnUse">
+<stop offset="0.971154" stop-opacity="0"/>
+<stop offset="1"/>
+</linearGradient>
+<path id="stroke0_0_26" d="M1600 722.4H0V0H1600V722.4Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</defs>
+</svg>

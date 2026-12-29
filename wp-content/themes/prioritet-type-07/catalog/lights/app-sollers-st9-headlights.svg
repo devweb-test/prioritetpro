@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="683" viewBox="0 0 1400 683">
+<style>
+.beam{animation:ignite .32s ease-out .75s both}
+@keyframes ignite{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.beam{animation:none}}
+</style>
+<defs>
+<radialGradient id="warm"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.18" stop-color="#ffffed" stop-opacity="0.94"/><stop offset="0.43" stop-color="#ffedc5" stop-opacity="0.44"/><stop offset="0.72" stop-color="#ffdda0" stop-opacity="0.13"/><stop offset="1" stop-color="#ffdfa5" stop-opacity="0"/></radialGradient>
+<g id="lamp">
+  <ellipse rx="94" ry="74" opacity=".32" fill="url(#warm)"/>
+  <ellipse rx="50" ry="38" opacity=".72" fill="url(#warm)"/>
+  <ellipse rx="108" ry="2" opacity=".58" fill="url(#warm)"/>
+  <ellipse rx="25" ry="20" opacity=".95" fill="url(#warm)"/>
+  <ellipse rx="17" ry="14" fill="url(#warm)"/>
+  <ellipse cy="22" rx="33" ry="8" opacity=".16" fill="url(#warm)"/>
+  <ellipse cy="54" rx="49" ry="12" opacity=".08" fill="url(#warm)"/>
+  <ellipse rx="9.5" ry="7.5" fill="#fffffa"/>
+</g>
+</defs>
+<g class="beam"><use href="#lamp" transform="translate(991 386) scale(1)"/></g><g opacity=".8" fill="#193da2">
+  <rect x="464" y="109" width="16" height="8" rx="2"/>
+  <rect x="502" y="108" width="16" height="8" rx="2"/>
+  <rect x="540" y="109" width="16" height="8" rx="2"/>
+  <rect x="588" y="111" width="16" height="8" rx="3" opacity=".66"/>
+</g></svg>

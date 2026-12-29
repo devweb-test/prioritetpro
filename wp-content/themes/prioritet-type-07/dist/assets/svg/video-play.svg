@@ -1,0 +1,10 @@
+<svg width="128.693" height="128.693" viewBox="0 0 128.693 128.693" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="play">
+<rect id="Rectangle 7" x="64.3467" width="91" height="91" transform="rotate(45 64.3467 0)" fill="#810000"/>
+<g id="Rectangle 8">
+<rect x="64.3467" y="14.3467" width="70.7107" height="70.7107" transform="rotate(45 64.3467 14.3467)" fill="#810000"/>
+<rect x="64.3467" y="16.468" width="67.7107" height="67.7107" transform="rotate(45 64.3467 16.468)" stroke="#EDD6D6" stroke-opacity="0.5" stroke-width="3"/>
+</g>
+<path id="Polygon 1" d="M82 64.5L55.75 81.3875L55.75 47.6125L82 64.5Z" fill="white"/>
+</g>
+</svg>

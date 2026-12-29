@@ -1,0 +1,44 @@
+/* Scale the existing responsive road, keeping the vehicle and its light layers fixed. */
+.machine-hero[data-ground="minimum"] { --ground-factor: .5; }
+.machine-hero[data-ground="low"] { --ground-factor: .75; }
+.machine-hero[data-ground="high"] { --ground-factor: 1.25; }
+.machine-hero[data-ground="maximum"] { --ground-factor: 1.5; }
+
+.machine-hero[data-ground]:not([data-ground="standard"]) .machine-hero__bg {
+  --ground-height: max(var(--wheel-floor, 0px), var(--road) * var(--ground-factor, 1));
+  bottom: var(--ground-height);
+}
+.machine-hero--showroom[data-ground]:not([data-ground="standard"]) .machine-hero__bg {
+  height: calc(var(--scene-height) - var(--ground-height));
+}
+/* The airfield has its own continuous floor instead of a separate platform. */
+.machine-hero--showroom[data-model="aa"][data-ground]:not([data-ground="standard"]) .machine-hero__film {
+  mask-image: linear-gradient(black calc(100% - 13% * var(--ground-factor, 1)), transparent);
+}
+.machine-hero[data-dimming="light"] :is(.machine-hero__bg, .machine-hero__film)::after {
+  opacity: .67;
+}
+.machine-hero[data-dimming="strong"] :is(.machine-hero__bg, .machine-hero__film)::after {
+  background-color: rgb(10 16 24 / 26%);
+}
+
+/* Single goods pages use normal grid rows. TYPE-07 fits the actual silhouette in scene.js. */
+.machine-hero:not(.machine-hero--showroom)[data-composition="close"] {
+  --truck: min(96vw, 72rem, 145svh);
+}
+.machine-hero:not(.machine-hero--showroom)[data-composition="boom"] {
+  --truck: min(95vw, 70rem, 142svh);
+}
+.machine-hero:not(.machine-hero--showroom)[data-composition="compact"] {
+  --truck: min(86vw, 52rem, 112svh);
+}
+.machine-hero:not(.machine-hero--showroom)[data-composition="long"] {
+  --truck: min(94vw, 76rem, 155svh);
+}
+
+.machine-hero--showroom .machine-hero__drive.is-inline {
+  position: absolute;
+  left: var(--drive-left);
+  top: var(--drive-top);
+  margin: 0;
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="683" viewBox="0 0 1400 683">
+<style>
+/* Give the headlights a full second alone at full power.
+   Shift the complete sequence so both 4.5-second pauses stay intact. */
+.blink{
+  --lead:2s;
+  opacity:0;
+  animation:flash .24s linear calc(var(--lead) + .08s),
+            flash .24s linear calc(var(--lead) + .83s),
+            flash .24s linear calc(var(--lead) + 1.66s),
+            flash .24s linear calc(var(--lead) + 2.8s),
+            flash .24s linear calc(var(--lead) + 4.52s),
+            pair 6.5s linear calc(var(--lead) + 10.5s) infinite;
+}
+.blink:last-child{
+  animation-delay:calc(var(--lead) + .455s),calc(var(--lead) + 1.22s),
+                  calc(var(--lead) + 2.18s),calc(var(--lead) + 3.56s),
+                  calc(var(--lead) + 5.76s),calc(var(--lead) + 10.94s);
+}
+@keyframes flash{
+  0%,100%{opacity:0}
+  25%{opacity:1}
+  37.5%{opacity:.86}
+  62.5%{opacity:.55}
+}
+/* Each side flashes twice. The right side finishes at 2s of every 6.5s. */
+@keyframes pair{
+  0%,3.69231%,20.30769%,24.00000%,100%{opacity:0}
+  0.92308%,21.23077%{opacity:1}
+  1.38462%,21.69231%{opacity:.86}
+  2.30769%,22.61538%{opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){.blink{animation:none}}
+</style><defs>
+<radialGradient id="blue"><stop offset="0" stop-color="#e8ffff" stop-opacity="1"/><stop offset="0.14" stop-color="#8cf2ff" stop-opacity="1"/><stop offset="0.35" stop-color="#309eff" stop-opacity="0.85"/><stop offset="0.63" stop-color="#1860ff" stop-opacity="0.37"/><stop offset="1" stop-color="#104eff" stop-opacity="0"/></radialGradient>
+<radialGradient id="ice"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.46" stop-color="#edffff" stop-opacity="1"/><stop offset="1" stop-color="#6cdcff" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="blink"><g transform="translate(347 43) rotate(-20)"><g transform="scale(0.78)"><ellipse cx="0" cy="0" rx="85" ry="58" opacity="0.46" fill="url(#blue)"/><ellipse cx="0" cy="0" rx="37" ry="24" opacity="0.76" fill="url(#blue)"/><ellipse cx="0" cy="0" rx="99" ry="2" opacity="0.55" fill="url(#blue)"/></g><ellipse cx="0" cy="0" rx="15" ry="7" opacity="1" fill="url(#blue)"/><ellipse cx="-8.4" cy="0" rx="3.0" ry="4.6" opacity="1" fill="url(#ice)"/><ellipse cx="-4.2" cy="0" rx="3.0" ry="4.6" opacity="1" fill="url(#ice)"/><ellipse cx="0.0" cy="0" rx="3.0" ry="4.6" opacity="1" fill="url(#ice)"/><ellipse cx="4.2" cy="0" rx="3.0" ry="4.6" opacity="1" fill="url(#ice)"/><ellipse cx="8.4" cy="0" rx="3.0" ry="4.6" opacity="1" fill="url(#ice)"/><ellipse cx="0" cy="15" rx="30" ry="9" opacity="0.42" fill="url(#blue)"/><ellipse cx="3" cy="53" rx="24.0" ry="7" opacity="0.16" fill="url(#blue)"/></g></g><g class="blink"><g transform="translate(411 32) rotate(2)"><g transform="scale(0.90)"><ellipse cx="0" cy="0" rx="85" ry="58" opacity="0.46" fill="url(#blue)"/><ellipse cx="0" cy="0" rx="37" ry="24" opacity="0.76" fill="url(#blue)"/><ellipse cx="0" cy="0" rx="99" ry="2" opacity="0.55" fill="url(#blue)"/></g><ellipse cx="0" cy="0" rx="20" ry="7" opacity="1" fill="url(#blue)"/><ellipse cx="-11.2" cy="0" rx="4.0" ry="4.6" opacity="1" fill="url(#ice)"/><ellipse cx="-5.6" cy="0" rx="4.0" ry="4.6" opacity="1" fill="url(#ice)"/><ellipse cx="0.0" cy="0" rx="4.0" ry="4.6" opacity="1" fill="url(#ice)"/><ellipse cx="5.6" cy="0" rx="4.0" ry="4.6" opacity="1" fill="url(#ice)"/><ellipse cx="11.2" cy="0" rx="4.0" ry="4.6" opacity="1" fill="url(#ice)"/><ellipse cx="0" cy="15" rx="40" ry="9" opacity="0.42" fill="url(#blue)"/><ellipse cx="3" cy="53" rx="32.0" ry="7" opacity="0.16" fill="url(#blue)"/></g></g></svg>

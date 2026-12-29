@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="683" viewBox="0 0 1400 683">
+<style>
+.beam{animation:ignite .32s ease-out .75s both}
+@keyframes ignite{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.beam{animation:none}}
+</style>
+<defs>
+<radialGradient id="warm"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.18" stop-color="#ffffed" stop-opacity="0.94"/><stop offset="0.43" stop-color="#ffedc5" stop-opacity="0.44"/><stop offset="0.72" stop-color="#ffdda0" stop-opacity="0.13"/><stop offset="1" stop-color="#ffdfa5" stop-opacity="0"/></radialGradient>
+<g id="lamp">
+  <ellipse rx="94" ry="74" opacity=".32" fill="url(#warm)"/>
+  <ellipse rx="50" ry="38" opacity=".72" fill="url(#warm)"/>
+  <ellipse rx="108" ry="2" opacity=".58" fill="url(#warm)"/>
+  <ellipse rx="25" ry="20" opacity=".95" fill="url(#warm)"/>
+  <ellipse rx="17" ry="14" fill="url(#warm)"/>
+  <ellipse cy="22" rx="33" ry="8" opacity=".16" fill="url(#warm)"/>
+  <ellipse cy="54" rx="49" ry="12" opacity=".08" fill="url(#warm)"/>
+  <ellipse rx="9.5" ry="7.5" fill="#fffffa"/>
+</g>
+</defs>
+<g class="beam">
+<g id="crew-door" transform="translate(557 97) rotate(-9)">
+  <ellipse cy="12" rx="36" ry="25" opacity=".24" fill="url(#warm)"/>
+  <ellipse cy="2" rx="53" ry="32" opacity=".55" fill="url(#warm)"/>
+  <ellipse rx="28.2" ry="12" fill="url(#warm)"/>
+  <ellipse rx="45" ry="1.25" opacity=".44" fill="url(#warm)"/>
+  <rect x="-12" y="-3" width="24" height="6" rx="1.4" fill="#fffef2"/>
+</g><use href="#lamp" transform="translate(975 475) scale(0.87)"/><use href="#lamp" transform="translate(1238 474) scale(0.63)"/></g></svg>

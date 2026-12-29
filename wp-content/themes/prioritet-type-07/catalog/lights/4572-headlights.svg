@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="683" viewBox="0 0 1400 683">
+<style>
+.beam{animation:ignite .32s ease-out .75s both}
+@keyframes ignite{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.beam{animation:none}}
+</style>
+<defs>
+<radialGradient id="warm"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.18" stop-color="#ffffed" stop-opacity="0.94"/><stop offset="0.43" stop-color="#ffedc5" stop-opacity="0.44"/><stop offset="0.72" stop-color="#ffdda0" stop-opacity="0.13"/><stop offset="1" stop-color="#ffdfa5" stop-opacity="0"/></radialGradient>
+<g id="lamp">
+  <ellipse rx="94" ry="74" opacity=".32" fill="url(#warm)"/>
+  <ellipse rx="50" ry="38" opacity=".72" fill="url(#warm)"/>
+  <ellipse rx="108" ry="2" opacity=".58" fill="url(#warm)"/>
+  <ellipse rx="25" ry="20" opacity=".95" fill="url(#warm)"/>
+  <ellipse rx="17" ry="14" fill="url(#warm)"/>
+  <ellipse cy="22" rx="33" ry="8" opacity=".16" fill="url(#warm)"/>
+  <ellipse cy="54" rx="49" ry="12" opacity=".08" fill="url(#warm)"/>
+  <ellipse rx="9.5" ry="7.5" fill="#fffffa"/>
+</g>
+<g id="shutter-light">
+  <ellipse cy="28" rx="53" ry="70" fill="url(#warm)" opacity=".18"/>
+  <ellipse rx="55" ry="36" fill="url(#warm)" opacity=".43"/>
+  <ellipse rx="30" ry="15" fill="url(#warm)" opacity=".91"/>
+  <ellipse rx="49" ry="1.5" fill="url(#warm)" opacity=".51"/>
+  <path d="M-10.5 -3.4H10.5L9.5 3.4H-9.5Z" fill="#ffffec"/>
+</g>
+</defs>
+<g class="beam">
+  <use href="#shutter-light" transform="translate(945 189) rotate(20) scale(1.05 1.15)"/>
+  <use href="#shutter-light" transform="translate(1017 213) rotate(20) scale(.96 1.1)"/>
+  <use href="#shutter-light" transform="translate(1169 326) rotate(21) scale(.75 .9)"/>
+<g id="roof-work">
+<g transform="translate(374 53)">
+<ellipse rx="78.0" ry="60.0" opacity=".36" fill="url(#warm)"/><ellipse rx="80.0" ry="1.6" opacity=".48" fill="url(#warm)"/>
+<g transform="rotate(-5)">
+<clipPath id="rail"><path d="M-25 -22H25V-4L-25 0Z M-25 6L25 2V20H-25Z"/></clipPath><g clip-path="url(#rail)">
+<ellipse rx="35.1" ry="30.0" fill="url(#warm)"/>
+<rect x="-13" y="-12" width="26" height="24" rx="4.6" fill="#fffff3"/>
+</g>
+</g>
+</g>
+</g>
+<use href="#lamp" transform="translate(259 436) scale(0.8)"/><use href="#lamp" transform="translate(576 422) scale(1)"/></g></svg>

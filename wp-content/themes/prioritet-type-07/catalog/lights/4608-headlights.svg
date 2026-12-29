@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="683" viewBox="0 0 1400 683">
+<style>
+.beam{animation:ignite .32s ease-out .75s both}
+@keyframes ignite{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.beam{animation:none}}
+/* Paired indicator rows fill from the bottom and switch off together. */
+.level{opacity:0;animation:level 10s ease-out 1.25s infinite}
+@media(prefers-reduced-motion:reduce){.level{animation:none}}
+@keyframes row0{0%,8.1%,70%,100%{opacity:0}9.1%,68.5%{opacity:1}}
+@keyframes row1{0%,6.1%,70%,100%{opacity:0}7.1%,68.5%{opacity:1}}
+@keyframes row2{0%,4.1%,70%,100%{opacity:0}5.1%,68.5%{opacity:1}}
+@keyframes row3{0%,2.1%,70%,100%{opacity:0}3.1%,68.5%{opacity:1}}
+@keyframes row4{0%,0.1%,70%,100%{opacity:0}1.1%,68.5%{opacity:1}}
+</style>
+<defs>
+<radialGradient id="warm"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.18" stop-color="#ffffed" stop-opacity="0.94"/><stop offset="0.43" stop-color="#ffedc5" stop-opacity="0.44"/><stop offset="0.72" stop-color="#ffdda0" stop-opacity="0.13"/><stop offset="1" stop-color="#ffdfa5" stop-opacity="0"/></radialGradient>
+<g id="lamp">
+  <ellipse rx="94" ry="74" opacity=".32" fill="url(#warm)"/>
+  <ellipse rx="50" ry="38" opacity=".72" fill="url(#warm)"/>
+  <ellipse rx="108" ry="2" opacity=".58" fill="url(#warm)"/>
+  <ellipse rx="25" ry="20" opacity=".95" fill="url(#warm)"/>
+  <ellipse rx="17" ry="14" fill="url(#warm)"/>
+  <ellipse cy="22" rx="33" ry="8" opacity=".16" fill="url(#warm)"/>
+  <ellipse cy="54" rx="49" ry="12" opacity=".08" fill="url(#warm)"/>
+  <ellipse rx="9.5" ry="7.5" fill="#fffffa"/>
+</g>
+<radialGradient id="ledBlue"><stop stop-color="#007aff" stop-opacity=".85"/><stop offset=".35" stop-color="#007aff" stop-opacity=".57"/><stop offset=".68" stop-color="#007aff" stop-opacity=".19"/><stop offset="1" stop-color="#007aff" stop-opacity="0"/></radialGradient>
+<radialGradient id="ledGreen"><stop stop-color="#00ef78" stop-opacity=".85"/><stop offset=".35" stop-color="#00ef78" stop-opacity=".57"/><stop offset=".68" stop-color="#00ef78" stop-opacity=".19"/><stop offset="1" stop-color="#00ef78" stop-opacity="0"/></radialGradient>
+<radialGradient id="shade"><stop stop-color="#10121b"/><stop offset=".35" stop-color="#11121b" stop-opacity=".85"/><stop offset="1" stop-color="#161626" stop-opacity="0"/></radialGradient></defs>
+<g class="beam">
+<g id="roof-work">
+<g transform="translate(315 56)">
+<ellipse rx="78.0" ry="60.0" opacity=".36" fill="url(#warm)"/><ellipse rx="80.0" ry="1.6" opacity=".48" fill="url(#warm)"/>
+<g transform="rotate(-12)">
+<ellipse rx="35.1" ry="32.5" fill="url(#warm)"/>
+<rect x="-13" y="-13" width="26" height="26" rx="4.9" fill="#fffff3"/>
+</g>
+</g>
+</g>
+<use href="#lamp" transform="translate(192 439) scale(0.66)"/><use href="#lamp" transform="translate(418 452) scale(0.92)"/></g>
+<g class="level" style="animation-name:row0"><g transform="translate(896.5 123.8) rotate(10.3)"><ellipse rx="13.86" ry="9" fill="url(#ledBlue)"/><rect x="-4.2" y="-2.2" width="8.4" height="4.4" rx="1.3" opacity="1" fill="#259aff"/><rect x="-3.44" y="-1.45" width="6.89" height="2.9" rx="1" fill="#54c4ff"/></g><g transform="translate(907.5 125.8) rotate(10.3)"><ellipse rx="13.86" ry="9" fill="url(#ledGreen)"/><rect x="-4.2" y="-2.2" width="8.4" height="4.4" rx="1.3" opacity="1" fill="#00eb73"/><rect x="-3.44" y="-1.45" width="6.89" height="2.9" rx="1" fill="#46ff95"/></g></g>
+<g class="level" style="animation-name:row1"><g transform="translate(896.75 142.05) rotate(10.3)"><ellipse rx="13.86" ry="9" fill="url(#ledBlue)"/><rect x="-4.2" y="-2.2" width="8.4" height="4.4" rx="1.3" opacity="1" fill="#259aff"/><rect x="-3.44" y="-1.45" width="6.89" height="2.9" rx="1" fill="#54c4ff"/></g><g transform="translate(907.5 143.8) rotate(10.3)"><ellipse rx="13.86" ry="9" fill="url(#ledGreen)"/><rect x="-4.2" y="-2.2" width="8.4" height="4.4" rx="1.3" opacity="1" fill="#00eb73"/><rect x="-3.44" y="-1.45" width="6.89" height="2.9" rx="1" fill="#46ff95"/></g></g>
+<g class="level" style="animation-name:row2"><g transform="translate(897.0 160.3) rotate(10.3)"><ellipse rx="13.86" ry="9" fill="url(#ledBlue)"/><rect x="-4.2" y="-2.2" width="8.4" height="4.4" rx="1.3" opacity="1" fill="#259aff"/><rect x="-3.44" y="-1.45" width="6.89" height="2.9" rx="1" fill="#54c4ff"/></g><g transform="translate(907.5 161.8) rotate(10.3)"><ellipse rx="13.86" ry="9" fill="url(#ledGreen)"/><rect x="-4.2" y="-2.2" width="8.4" height="4.4" rx="1.3" opacity="1" fill="#00eb73"/><rect x="-3.44" y="-1.45" width="6.89" height="2.9" rx="1" fill="#46ff95"/></g></g>
+<g class="level" style="animation-name:row3"><g transform="translate(897.25 178.55) rotate(10.3)"><ellipse rx="13.86" ry="9" fill="url(#ledBlue)"/><rect x="-4.2" y="-2.2" width="8.4" height="4.4" rx="1.3" opacity="1" fill="#259aff"/><rect x="-3.44" y="-1.45" width="6.89" height="2.9" rx="1" fill="#54c4ff"/></g><g transform="translate(907.5 179.8) rotate(10.3)"><ellipse rx="13.86" ry="9" fill="url(#ledGreen)"/><rect x="-4.2" y="-2.2" width="8.4" height="4.4" rx="1.3" opacity="1" fill="#00eb73"/><rect x="-3.44" y="-1.45" width="6.89" height="2.9" rx="1" fill="#46ff95"/></g></g>
+<g class="level" style="animation-name:row4"><g transform="translate(897.5 196.8) rotate(10.3)"><ellipse rx="13.86" ry="9" fill="url(#ledBlue)"/><rect x="-4.2" y="-2.2" width="8.4" height="4.4" rx="1.3" opacity="1" fill="#259aff"/><rect x="-3.44" y="-1.45" width="6.89" height="2.9" rx="1" fill="#54c4ff"/></g><g transform="translate(907.5 197.8) rotate(10.3)"><ellipse rx="13.86" ry="9" fill="url(#ledGreen)"/><rect x="-4.2" y="-2.2" width="8.4" height="4.4" rx="1.3" opacity="1" fill="#00eb73"/><rect x="-3.44" y="-1.45" width="6.89" height="2.9" rx="1" fill="#46ff95"/></g></g>
+<g id="grille-lenses">
+<g transform="translate(237 373) rotate(0) scale(0.86 1)"><ellipse rx="36" ry="25" fill="url(#shade)"/><rect x="-10" y="-4.5" width="20" height="9" rx="2.5" fill="#394355" opacity=".91"/><path d="M-8 -1H8" stroke="#8591a2" stroke-width="2" opacity=".6"/></g>
+<g transform="translate(362 341) rotate(0) scale(1 1)"><ellipse rx="36" ry="25" fill="url(#shade)"/><rect x="-10" y="-4.5" width="20" height="9" rx="2.5" fill="#394355" opacity=".91"/><path d="M-8 -1H8" stroke="#8591a2" stroke-width="2" opacity=".6"/></g>
+</g></svg>

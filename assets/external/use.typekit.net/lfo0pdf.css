@@ -1,0 +1,94 @@
+/*
+ * The Typekit service used to deliver this font or fonts for use on websites
+ * is provided by Adobe and is subject to these Terms of Use
+ * http://www.adobe.com/products/eulas/tou_typekit. For font license
+ * information, see the list below.
+ *
+ * aktiv-grotesk:
+ *   - http://typekit.com/eulas/00000000000000007753ca4f
+ *   - http://typekit.com/eulas/00000000000000007753ca34
+ *   - http://typekit.com/eulas/00000000000000007753ca29
+ * aktiv-grotesk-extended:
+ *   - http://typekit.com/eulas/00000000000000007753ca2f
+ *   - http://typekit.com/eulas/00000000000000007753ca4d
+ *   - http://typekit.com/eulas/00000000000000007753ca31
+ *   - http://typekit.com/eulas/00000000000000007753ca57
+ *   - http://typekit.com/eulas/00000000000000007753ca5a
+ *   - http://typekit.com/eulas/00000000000000007753ca48
+ *   - http://typekit.com/eulas/00000000000000007753ca59
+ *   - http://typekit.com/eulas/00000000000000007753ca5b
+ *
+ * © 2009-2026 Adobe Systems Incorporated. All Rights Reserved.
+ */
+/*{"last_published":"2026-11-23 10:00:09 UTC"}*/
+
+@import url("../p.typekit.net/p-c3cd461551.css");
+
+@font-face {
+font-family:"aktiv-grotesk";
+src:url("af/855c4b/00000000000000007753ca4f/31/l-c300d2e483.bin") format("woff2"),url("af/855c4b/00000000000000007753ca4f/31/d-c300d2e483.bin") format("woff"),url("af/855c4b/00000000000000007753ca4f/31/a-c300d2e483.bin") format("opentype");
+font-display:auto;font-style:normal;font-weight:400;font-stretch:normal;
+}
+
+@font-face {
+font-family:"aktiv-grotesk";
+src:url("af/44d038/00000000000000007753ca34/31/l-a14e65744e.bin") format("woff2"),url("af/44d038/00000000000000007753ca34/31/d-a14e65744e.bin") format("woff"),url("af/44d038/00000000000000007753ca34/31/a-a14e65744e.bin") format("opentype");
+font-display:auto;font-style:normal;font-weight:300;font-stretch:normal;
+}
+
+@font-face {
+font-family:"aktiv-grotesk";
+src:url("af/36c3c6/00000000000000007753ca29/31/l-442d6c5df0.bin") format("woff2"),url("af/36c3c6/00000000000000007753ca29/31/d-442d6c5df0.bin") format("woff"),url("af/36c3c6/00000000000000007753ca29/31/a-442d6c5df0.bin") format("opentype");
+font-display:auto;font-style:normal;font-weight:500;font-stretch:normal;
+}
+
+@font-face {
+font-family:"aktiv-grotesk-extended";
+src:url("af/d79751/00000000000000007753ca2f/31/l-719fa1fe96.bin") format("woff2"),url("af/d79751/00000000000000007753ca2f/31/d-719fa1fe96.bin") format("woff"),url("af/d79751/00000000000000007753ca2f/31/a-719fa1fe96.bin") format("opentype");
+font-display:auto;font-style:normal;font-weight:200;font-stretch:normal;
+}
+
+@font-face {
+font-family:"aktiv-grotesk-extended";
+src:url("af/6129a9/00000000000000007753ca4d/31/l-a14e65744e.bin") format("woff2"),url("af/6129a9/00000000000000007753ca4d/31/d-a14e65744e.bin") format("woff"),url("af/6129a9/00000000000000007753ca4d/31/a-a14e65744e.bin") format("opentype");
+font-display:auto;font-style:normal;font-weight:300;font-stretch:normal;
+}
+
+@font-face {
+font-family:"aktiv-grotesk-extended";
+src:url("af/dac93f/00000000000000007753ca31/31/l-ea2d5cd2b9.bin") format("woff2"),url("af/dac93f/00000000000000007753ca31/31/d-ea2d5cd2b9.bin") format("woff"),url("af/dac93f/00000000000000007753ca31/31/a-ea2d5cd2b9.bin") format("opentype");
+font-display:auto;font-style:normal;font-weight:400;font-stretch:normal;
+}
+
+@font-face {
+font-family:"aktiv-grotesk-extended";
+src:url("af/b1cfea/00000000000000007753ca57/31/l-7a043d72a2.bin") format("woff2"),url("af/b1cfea/00000000000000007753ca57/31/d-7a043d72a2.bin") format("woff"),url("af/b1cfea/00000000000000007753ca57/31/a-7a043d72a2.bin") format("opentype");
+font-display:auto;font-style:normal;font-weight:500;font-stretch:normal;
+}
+
+@font-face {
+font-family:"aktiv-grotesk-extended";
+src:url("af/8e7f6a/00000000000000007753ca5a/31/l-61899e4b61.bin") format("woff2"),url("af/8e7f6a/00000000000000007753ca5a/31/d-61899e4b61.bin") format("woff"),url("af/8e7f6a/00000000000000007753ca5a/31/a-61899e4b61.bin") format("opentype");
+font-display:auto;font-style:normal;font-weight:700;font-stretch:normal;
+}
+
+@font-face {
+font-family:"aktiv-grotesk-extended";
+src:url("af/166ac0/00000000000000007753ca48/31/l-7b0f613f90.bin") format("woff2"),url("af/166ac0/00000000000000007753ca48/31/d-7b0f613f90.bin") format("woff"),url("af/166ac0/00000000000000007753ca48/31/a-7b0f613f90.bin") format("opentype");
+font-display:auto;font-style:normal;font-weight:800;font-stretch:normal;
+}
+
+@font-face {
+font-family:"aktiv-grotesk-extended";
+src:url("af/b4afcb/00000000000000007753ca59/31/l-37d720bebf.bin") format("woff2"),url("af/b4afcb/00000000000000007753ca59/31/d-37d720bebf.bin") format("woff"),url("af/b4afcb/00000000000000007753ca59/31/a-37d720bebf.bin") format("opentype");
+font-display:auto;font-style:normal;font-weight:900;font-stretch:normal;
+}
+
+@font-face {
+font-family:"aktiv-grotesk-extended";
+src:url("af/837b58/00000000000000007753ca5b/31/l-863f56a180.bin") format("woff2"),url("af/837b58/00000000000000007753ca5b/31/d-863f56a180.bin") format("woff"),url("af/837b58/00000000000000007753ca5b/31/a-863f56a180.bin") format("opentype");
+font-display:auto;font-style:normal;font-weight:600;font-stretch:normal;
+}
+
+.tk-aktiv-grotesk { font-family: "aktiv-grotesk",sans-serif; }
+.tk-aktiv-grotesk-extended { font-family: "aktiv-grotesk-extended",sans-serif; }
