@@ -156,7 +156,7 @@ export function connectPreview(page, results, scene, profile) {
       const [,keys] = parts.splice(marker)
       const fromSelection = !!document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname.replace(/index\.html$/,'') === new URL(window.OFFLINE_ROOT,location.href).pathname
       const matches = fromSelection && keys ? keys.split(',') : []
-      history.replaceState({fromSelection,matches},'',path()+'#'+parts.join('/'))
+      history.replaceState({fromSelection,matches},'',window.offlineProductURL(parts[0],results.search,parts.length>1?'#'+parts.slice(1).join('/'):''))
     }
     const [key,mode] = parts
     const {fromSelection,matches} = history.state || {}
@@ -237,13 +237,13 @@ export function connectPreview(page, results, scene, profile) {
   return {
     start:route, trigger, motionOff, prepare,
     openSelection(target,matches) {
-      history.pushState({fromSelection:true,last:target,matches},'',path()+'#'+target)
+      history.pushState({fromSelection:true,last:target,matches},'',window.offlineProductURL(target,results.search))
       route()
     },
     get selectionTitle(){return selectionTitle},
     get models(){return models}, get model(){return current},
     pick(m,prepared) {
-      history.replaceState(history.state,'',path()+'#'+m.key)
+      history.replaceState(history.state,'',window.offlineProductURL(m.key,results.search))
       if (current !== m || prepared) {
         const anchor = profile.capture()
         setModel(models.indexOf(m),prepared)

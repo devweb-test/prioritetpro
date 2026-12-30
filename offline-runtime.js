@@ -61,6 +61,7 @@
   }
   const host=/^(www\.)?(prioritet\.pro|prioritetmiass\.ru)$/;
   const normalized=url=>{const u=new URL(url,'https://prioritet.pro/');u.hash='';u.hostname='prioritet.pro';u.protocol='https:';['ver','v','version'].forEach(k=>u.searchParams.delete(k));return u.href;};
+  const pageAddress=target=>new URL(root.protocol!=='file:' && /^catalog\/[^/]+\/index\.html$/.test(target)?target.replace(/index\.html$/,''):target,root).href;
   function resolve(raw) {
     const product=raw && productPermalink(raw);
     if(product)return product;
@@ -82,7 +83,7 @@
     if(host.test(url.hostname)||(url.origin===location.origin&&!url.pathname.startsWith(root.pathname))){
       const path=url.pathname.endsWith('/')||/\.[a-z]+$/i.test(url.pathname)?url.pathname:url.pathname+'/';
       const target=data.pages['https://prioritet.pro'+path+url.search]||data.pages['https://prioritet.pro'+path];
-      if(target)return new URL(target,root).href+url.search+url.hash;
+      if(target)return pageAddress(target)+url.search+url.hash;
       if(path.startsWith('/catalog/')&&data.pages['https://prioritet.pro/catalog/'])return new URL(data.pages['https://prioritet.pro/catalog/'],root).href+url.search+'#'+path.split('/').filter(Boolean).at(-1);
     }
     return raw;

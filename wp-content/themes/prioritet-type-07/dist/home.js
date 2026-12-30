@@ -19,7 +19,7 @@ function renderCatalog({models,attach}) {
     const link = document.createElement('a')
     link.className = 'home-stock__link'
     link.style.setProperty('--landscape',model.link.style.getPropertyValue('--landscape'))
-    link.href = new URL('#' + model.key, catalogURL)
+    link.href = window.offlineProductURL(model.key)
     const card = model.link.querySelector('.card').cloneNode(true)
     card.querySelector('.card__media img').src = model.thumbnail
     card.classList.add('card--stock')

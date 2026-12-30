@@ -478,7 +478,7 @@
         const [, keys] = parts.splice(marker);
         const fromSelection2 = !!document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname.replace(/index\.html$/, "") === new URL(window.OFFLINE_ROOT, location.href).pathname;
         const matches2 = fromSelection2 && keys ? keys.split(",") : [];
-        history.replaceState({ fromSelection: fromSelection2, matches: matches2 }, "", path() + "#" + parts.join("/"));
+        history.replaceState({ fromSelection: fromSelection2, matches: matches2 }, "", window.offlineProductURL(parts[0], results2.search, parts.length > 1 ? "#" + parts.slice(1).join("/") : ""));
       }
       const [key, mode] = parts;
       const { fromSelection, matches } = history.state || {};
@@ -561,7 +561,7 @@
       motionOff,
       prepare,
       openSelection(target, matches) {
-        history.pushState({ fromSelection: true, last: target, matches }, "", path() + "#" + target);
+        history.pushState({ fromSelection: true, last: target, matches }, "", window.offlineProductURL(target, results2.search));
         route();
       },
       get selectionTitle() {
@@ -574,7 +574,7 @@
         return current;
       },
       pick(m, prepared) {
-        history.replaceState(history.state, "", path() + "#" + m.key);
+        history.replaceState(history.state, "", window.offlineProductURL(m.key, results2.search));
         if (current !== m || prepared) {
           const anchor = profile2.capture();
           setModel(models.indexOf(m), prepared);
