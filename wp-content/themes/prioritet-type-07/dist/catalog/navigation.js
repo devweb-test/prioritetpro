@@ -1,4 +1,4 @@
-// The static site uses hashes instead of WordPress permalinks.
+// Product routes retain the original catalogue permalinks.
 export function connectPreview(page, results, scene, profile) {
   const {vehicle} = results
   const {prepare,motionOff} = scene
@@ -9,7 +9,7 @@ export function connectPreview(page, results, scene, profile) {
   const resume = document.querySelector('.machine-deck__return')
   resume.onclick = () => history.back()
   let models = [], current, previousLink, selectionTitle = ''
-  const path = () => (window.OFFLINE_ROUTE_PATH||window.OFFLINE_ORIGINAL_PATH) + results.search
+  const path = () => window.offlineCatalogURL() + results.search
   const isPlain = e => !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0
 
   function returnTab(model) {
@@ -21,7 +21,7 @@ export function connectPreview(page, results, scene, profile) {
     current = models[index]
     returnTab(current)
     back.href = path() + (resume.hidden ? '#catalog-results' : '#selection')
-    document.title = current.name + ' · ' + current.base + ' · Приоритет'
+    window.offlineSetPageMetadata(current.key)
     scene.render(current, {index,total:models.length,selectionTitle,filtered:results.filtered,prepared,fromCard})
   }
   function scroll(y) {
@@ -54,7 +54,7 @@ export function connectPreview(page, results, scene, profile) {
     scene.hide()
     results.page.classList.toggle('quiet-pointer',!!target)
     view(false)
-    document.title = 'Каталог продукции · Приоритет'
+    window.offlineSetPageMetadata(null)
     const link = target && results.links.includes(target) ? target : null
     previousLink?.classList.remove('just-viewed')
     previousLink = link
@@ -149,12 +149,12 @@ export function connectPreview(page, results, scene, profile) {
       location.reload()
       return
     }
-    const parts = location.hash.slice(1).split('/')
+    const parts = window.offlineCatalogHash().slice(1).split('/')
     // A selection started on Home crosses documents. Consume the temporary keys once.
     const marker = parts.indexOf('from-selection')
     if (marker > 0) {
       const [,keys] = parts.splice(marker)
-      const fromSelection = !!document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname === '/'
+      const fromSelection = !!document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname.replace(/index\.html$/,'') === new URL(window.OFFLINE_ROOT,location.href).pathname
       const matches = fromSelection && keys ? keys.split(',') : []
       history.replaceState({fromSelection,matches},'',path()+'#'+parts.join('/'))
     }
@@ -171,11 +171,13 @@ export function connectPreview(page, results, scene, profile) {
     }
     const index = models.findIndex(m => m.key === key)
     if (index >= 0) {
+      const permalink = window.offlineProductURL(key,results.search,mode?'#'+mode:'')
+      if (location.href !== permalink) history.replaceState(history.state,'',permalink)
       showMachine(index)
       if (mode === 'deck' && !trigger.hidden) trigger.click()
       if (mode && mode !== 'deck') {
         Promise.all([document.fonts.ready, pageReady]).then(() => {
-          if (location.hash !== '#' + key + '/' + mode) return
+          if (window.offlineCatalogHash() !== '#' + key + '/' + mode) return
           if (mode === 'compare' && current.offer.options) page.querySelector('[data-expand]').click()
           else {
             const target = document.getElementById(mode)
@@ -208,7 +210,7 @@ export function connectPreview(page, results, scene, profile) {
   })
   history.scrollRestoration = 'manual'
   // Normalise comma-separated URL parameters once, before enabling history navigation.
-  if (location.search !== results.search) history.replaceState(history.state,'',path() + location.hash)
+  if (location.search !== results.search) history.replaceState(history.state,'',path() + window.offlineCatalogHash())
   for (const link of results.page.querySelectorAll('.catalog-grid__link')) link.addEventListener('click', event => {
     event.stopPropagation()
     if (!isPlain(event)) return
@@ -227,7 +229,7 @@ export function connectPreview(page, results, scene, profile) {
   addEventListener('popstate',() => {
     // Закрытие таблицы поверх выдачи сохраняет прокрутку и фильтры.
     if (!results.page.hidden && results.search === location.search &&
-        (history.state?.comparison || (comparison.open && ['', '#filters', '#catalog-results'].includes(location.hash)))) return
+        (history.state?.comparison || (comparison.open && ['', '#filters', '#catalog-results'].includes(window.offlineCatalogHash())))) return
     // Возврат из сравнения не должен перезапускать открытый подбор.
     if (document.querySelector('#deck[open]') && (comparison.open || history.state?.comparison)) return
     route()

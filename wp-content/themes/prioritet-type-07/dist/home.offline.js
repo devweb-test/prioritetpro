@@ -1,5 +1,5 @@
 (() => {
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/deck.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/deck.js
   var plural = new Intl.PluralRules("ru");
   var countModels = (n) => n + " " + { one: "\u043C\u043E\u0434\u0435\u043B\u044C", few: "\u043C\u043E\u0434\u0435\u043B\u0438", many: "\u043C\u043E\u0434\u0435\u043B\u0435\u0439" }[plural.select(n)];
   function initDeck(panorama, results) {
@@ -356,7 +356,7 @@
         const [prepared] = await Promise.all([panorama.prepare(model), collect(slot)]);
         if (!dialog.open || !slot.isConnected) return;
         panorama.pick(model, prepared);
-      } else if (panorama?.model && location.hash.endsWith("/deck")) {
+      } else if (panorama?.model && window.offlineCatalogHash().endsWith("/deck")) {
         panorama.pick(panorama.model);
       }
       scene?.classList.remove("is-covered");
@@ -517,7 +517,7 @@
     };
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/request-form.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/request-form.js
   document.querySelectorAll("form.form:not(.form--request)").forEach(initFormValidation);
   function formatPhone(field) {
     const raw = field.value;
@@ -638,7 +638,7 @@
     return resetSubmission;
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/request.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/request.js
   function initRequests(dialog, getModel) {
     const form = dialog.querySelector("form");
     const fields = form.elements;
@@ -853,10 +853,10 @@
     return { close: () => show(false), summary };
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/layout-plates.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/layout-plates.js
   var trackLight = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/compare.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/compare.js
   function element(tag, value = "", className = "") {
     const node = document.createElement(tag);
     node.className = className;
@@ -903,7 +903,7 @@
     new ResizeObserver(syncControls).observe(matrix);
     const submit = dialog.querySelector("[data-apply-comparison]");
     function restore(keepPosition = false) {
-      const [route, ids = ""] = location.hash.slice(1).split("/");
+      const [route, ids = ""] = window.offlineCatalogHash().slice(1).split("/");
       const list = route === "compare" ? [...new Set(ids.split(","))].map((id) => byKey.get(id)).filter(Boolean) : [];
       if (!list.length) {
         if (dialog.open) dialog.close();
@@ -1068,7 +1068,7 @@
     return { attach, remove };
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/selection.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/selection.js
   var catalog = new URL("/catalog/", new URL(window.OFFLINE_ROOT, location.href).href);
   async function homeCatalog() {
     const response = await fetch(catalog);
@@ -1391,7 +1391,7 @@
     return ready2;
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/home.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/home.js
   var page = document.querySelector(".home-page");
   var ready = initSelection();
   var filters = [...page.querySelectorAll(".home-category[data-category]")];

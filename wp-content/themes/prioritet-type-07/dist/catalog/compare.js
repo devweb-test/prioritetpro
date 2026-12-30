@@ -149,7 +149,7 @@ export function initModelComparison(models,apply,removeCard) {
 
   const submit = dialog.querySelector('[data-apply-comparison]')
   function restore(keepPosition = false) {
-    const [route,ids = ''] = location.hash.slice(1).split('/')
+    const [route,ids = ''] = window.offlineCatalogHash().slice(1).split('/')
     const list = route === 'compare'
       ? [...new Set(ids.split(','))].map(id => byKey.get(id)).filter(Boolean)
       : []

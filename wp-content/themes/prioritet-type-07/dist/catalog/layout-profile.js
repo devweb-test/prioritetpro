@@ -24,7 +24,7 @@ export function createLayoutProfile(root) {
     const space = inside ? landing(target,inset() + menu) : rail + menu + 32
     const offset = alignSection ? -rail - menu : -space - (section === find('#overview') ? 12 : 0)
     const mode = section.id === 'comparison' ? 'compare' : section.id
-    history.replaceState(history.state,'',location.hash.split('/')[0] + (top ? '' : '/' + mode))
+    history.replaceState(history.state,'',window.offlineCatalogHash().split('/')[0] + (top ? '' : '/' + mode))
     if (top) {
       if (window.lenis) window.lenis.scrollTo(0,{duration:.85,immediate:reduced})
       else window.scrollTo({top:0,behavior:reduced ? 'instant' : 'smooth'})

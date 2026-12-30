@@ -2,6 +2,44 @@
 (() => {
   const data=window.OFFLINE_DATA,root=new URL(window.OFFLINE_ROOT,location.href);
   window.OFFLINE_ROOT=root.href;
+  // Keep relative assets stable while the catalogue changes the browser URL.
+  if (!document.querySelector('base')) {
+    const base=document.createElement('base');
+    base.href=location.href;
+    document.head.prepend(base);
+  }
+  const productRoutes=data.productRoutes || {};
+  const productKeys=new Set(Object.keys(productRoutes));
+  const productSlugs=new Map(Object.entries(productRoutes).map(([key,slug])=>[slug,key]));
+  window.offlineSetPageMetadata=key=>{
+    const meta=key?data.productMetadata?.[key]:data.catalogMetadata;
+    if(!meta)return;
+    document.title=meta.title;
+    let description=document.querySelector('meta[name="description"]');
+    if(meta.description==null){description?.remove();return;}
+    if(!description){description=document.createElement('meta');description.name='description';document.head.append(description);}
+    description.content=meta.description;
+  };
+  window.offlineCatalogURL=()=>new URL('catalog/'+(root.protocol==='file:'?'index.html':''),root).href;
+  window.offlineProductURL=(key,search='',hash='')=>new URL('catalog/'+productRoutes[key]+'/'+(root.protocol==='file:'?'index.html':''),root).href+search+hash;
+  const productKey=url=>{
+    const match=url.pathname.match(/\/catalog\/([^/]+)(?:\/index\.html)?\/?$/);
+    return match && productSlugs.get(match[1]) || '';
+  };
+  window.offlineCatalogHash=()=>{
+    const key=productKey(new URL(location.href)),hash=location.hash;
+    if(!key || /^#(?:compare|filters|selection|catalog-results)(?:\/|$)/.test(hash) || productKeys.has(hash.slice(1).split('/')[0]))return hash;
+    return '#'+key+(hash?'/'+hash.slice(1):'');
+  };
+  function productPermalink(raw){
+    let url;try{url=new URL(raw,document.baseURI);}catch{return null;}
+    if(url.origin!==location.origin && !/^(?:www\.)?(?:prioritet\.pro|prioritetmiass\.ru)$/.test(url.hostname))return null;
+    const parts=url.hash.slice(1).split('/'),legacy=parts[0],key=productKey(url);
+    if(productKeys.has(legacy) && (key || /\/catalog\/(?:index\.html)?$/.test(url.pathname))){
+      parts.shift();return window.offlineProductURL(legacy,url.search,parts.length?'#'+parts.join('/'):'');
+    }
+    return key?window.offlineProductURL(key,url.search,url.hash):null;
+  }
   const originalFetch=window.fetch.bind(window);
   const htmlCache=new Map();
   function htmlSnapshot(path){
@@ -24,8 +62,10 @@
   const host=/^(www\.)?(prioritet\.pro|prioritetmiass\.ru)$/;
   const normalized=url=>{const u=new URL(url,'https://prioritet.pro/');u.hash='';u.hostname='prioritet.pro';u.protocol='https:';['ver','v','version'].forEach(k=>u.searchParams.delete(k));return u.href;};
   function resolve(raw) {
+    const product=raw && productPermalink(raw);
+    if(product)return product;
     if(!raw||/^(#|data:|mailto:|tel:|javascript:|blob:)/.test(raw))return raw;
-    let url;try{url=new URL(raw,raw.startsWith('/')?'https://prioritet.pro/':location.href);}catch{return raw;}
+    let url;try{url=new URL(raw,raw.startsWith('/')?'https://prioritet.pro/':document.baseURI);}catch{return raw;}
     if(url.protocol!=='file:'&&url.origin===location.origin&&!url.pathname.startsWith(root.pathname))url=new URL(url.pathname+url.search+url.hash,'https://prioritet.pro/');
     if(url.protocol==='file:'){
       if(!url.pathname.startsWith(root.pathname))return resolve('https://prioritet.pro'+url.pathname+url.search+url.hash);
@@ -77,7 +117,7 @@
   };
   const push=history.pushState.bind(history),replace=history.replaceState.bind(history);
   for(const [name,native] of [['pushState',push],['replaceState',replace]])history[name]=(state,title,url)=>{
-    if(url){const next=resolve(String(url));try{const u=new URL(next,location.href);const relative=u.pathname.slice(root.pathname.length);const entry=Object.entries(data.pages).find(([,path])=>path===relative);window.OFFLINE_ROUTE_PATH=entry?new URL(entry[0]).pathname:window.OFFLINE_ORIGINAL_PATH;}catch{}try{return native(state,title,next);}catch{return native(state,title,location.href);}}
+    if(url){const next=resolve(String(url));try{const u=new URL(next,location.href);const relative=u.pathname.slice(root.pathname.length).replace(/index\.html$/,'');const entry=Object.entries(data.pages).find(([,path])=>path.replace(/index\.html$/,'')===relative);window.OFFLINE_ROUTE_PATH=entry?new URL(entry[0]).pathname:window.OFFLINE_ORIGINAL_PATH;}catch{}try{return native(state,title,next);}catch{return native(state,title,location.href);}}
     return native(state,title,url);
   };
   function notice(form,text){let box=form.querySelector('.offline-notice');if(!box){box=document.createElement('p');box.className='offline-notice';box.setAttribute('role','status');form.append(box);}box.textContent=text;}

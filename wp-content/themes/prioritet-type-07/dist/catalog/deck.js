@@ -390,7 +390,7 @@ export function initDeck(panorama,results) {
       const [prepared] = await Promise.all([panorama.prepare(model),collect(slot)])
       if (!dialog.open || !slot.isConnected) return
       panorama.pick(model,prepared)
-    } else if (panorama?.model && location.hash.endsWith('/deck')) {
+    } else if (panorama?.model && window.offlineCatalogHash().endsWith('/deck')) {
       panorama.pick(panorama.model)
     }
     scene?.classList.remove('is-covered')

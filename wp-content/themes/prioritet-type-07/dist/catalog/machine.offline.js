@@ -1,5 +1,5 @@
 (() => {
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/scene.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/scene.js
   function createScene(page, profile2) {
     const stage = page.querySelector(".machine-hero--showroom");
     const frame = stage.querySelector(".machine-hero__frame");
@@ -323,7 +323,7 @@
     return { render, prepare, hide, motionOff };
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/navigation.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/navigation.js
   function connectPreview(page, results2, scene2, profile2) {
     const { vehicle: vehicle2 } = results2;
     const { prepare, motionOff } = scene2;
@@ -334,7 +334,7 @@
     const resume = document.querySelector(".machine-deck__return");
     resume.onclick = () => history.back();
     let models = [], current, previousLink, selectionTitle = "";
-    const path = () => (window.OFFLINE_ROUTE_PATH || window.OFFLINE_ORIGINAL_PATH) + results2.search;
+    const path = () => window.offlineCatalogURL() + results2.search;
     const isPlain = (e) => !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0;
     function returnTab(model) {
       resume.hidden = !history.state?.fromSelection || !model;
@@ -344,7 +344,7 @@
       current = models[index];
       returnTab(current);
       back.href = path() + (resume.hidden ? "#catalog-results" : "#selection");
-      document.title = current.name + " \xB7 " + current.base + " \xB7 \u041F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442";
+      window.offlineSetPageMetadata(current.key);
       scene2.render(current, { index, total: models.length, selectionTitle, filtered: results2.filtered, prepared, fromCard });
     }
     function scroll(y) {
@@ -378,7 +378,7 @@
       scene2.hide();
       results2.page.classList.toggle("quiet-pointer", !!target);
       view(false);
-      document.title = "\u041A\u0430\u0442\u0430\u043B\u043E\u0433 \u043F\u0440\u043E\u0434\u0443\u043A\u0446\u0438\u0438 \xB7 \u041F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442";
+      window.offlineSetPageMetadata(null);
       const link = target && results2.links.includes(target) ? target : null;
       previousLink?.classList.remove("just-viewed");
       previousLink = link;
@@ -472,11 +472,11 @@
         location.reload();
         return;
       }
-      const parts = location.hash.slice(1).split("/");
+      const parts = window.offlineCatalogHash().slice(1).split("/");
       const marker = parts.indexOf("from-selection");
       if (marker > 0) {
         const [, keys] = parts.splice(marker);
-        const fromSelection2 = !!document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname === "/";
+        const fromSelection2 = !!document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname.replace(/index\.html$/, "") === new URL(window.OFFLINE_ROOT, location.href).pathname;
         const matches2 = fromSelection2 && keys ? keys.split(",") : [];
         history.replaceState({ fromSelection: fromSelection2, matches: matches2 }, "", path() + "#" + parts.join("/"));
       }
@@ -492,11 +492,13 @@
       }
       const index = models.findIndex((m) => m.key === key);
       if (index >= 0) {
+        const permalink = window.offlineProductURL(key, results2.search, mode ? "#" + mode : "");
+        if (location.href !== permalink) history.replaceState(history.state, "", permalink);
         showMachine(index);
         if (mode === "deck" && !trigger.hidden) trigger.click();
         if (mode && mode !== "deck") {
           Promise.all([document.fonts.ready, pageReady]).then(() => {
-            if (location.hash !== "#" + key + "/" + mode) return;
+            if (window.offlineCatalogHash() !== "#" + key + "/" + mode) return;
             if (mode === "compare" && current.offer.options) page.querySelector("[data-expand]").click();
             else {
               const target = document.getElementById(mode);
@@ -532,7 +534,7 @@
       if (event.target.matches(".catalog-grid__link:focus-visible")) results2.page.classList.add("quiet-pointer");
     });
     history.scrollRestoration = "manual";
-    if (location.search !== results2.search) history.replaceState(history.state, "", path() + location.hash);
+    if (location.search !== results2.search) history.replaceState(history.state, "", path() + window.offlineCatalogHash());
     for (const link of results2.page.querySelectorAll(".catalog-grid__link")) link.addEventListener("click", (event) => {
       event.stopPropagation();
       if (!isPlain(event)) return;
@@ -549,7 +551,7 @@
       }
     });
     addEventListener("popstate", () => {
-      if (!results2.page.hidden && results2.search === location.search && (history.state?.comparison || comparison.open && ["", "#filters", "#catalog-results"].includes(location.hash))) return;
+      if (!results2.page.hidden && results2.search === location.search && (history.state?.comparison || comparison.open && ["", "#filters", "#catalog-results"].includes(window.offlineCatalogHash()))) return;
       if (document.querySelector("#deck[open]") && (comparison.open || history.state?.comparison)) return;
       route();
     });
@@ -582,7 +584,7 @@
     };
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/content.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/content.js
   var stories = {
     "az-2-0-40-gaz-valdaj-12": {
       heading: "\u0410\u0432\u0442\u043E\u0446\u0438\u0441\u0442\u0435\u0440\u043D\u0430 \u043D\u0430 \u0448\u0430\u0441\u0441\u0438 \u0413\u0410\u0417 \u0412\u0430\u043B\u0434\u0430\u0439 12",
@@ -827,7 +829,7 @@
     return { ...item, figures };
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/features.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/features.js
   var vehicle = (headline, detail, position = "50% 30%", zoom = 1) => ({ view: "vehicle", headline, detail, position, zoom });
   var photo = (poster, alt, headline, detail, view) => ({ poster: new URL(window.OFFLINE_ROOT + "wp-content/themes/prioritet-type-07/catalog/media/", location.href).href + poster, alt, headline, detail, view });
   var example = (file, alt) => (headline, detail) => ({ ...photo(file + ".webp", alt, headline, detail), example: "\u041F\u0440\u0438\u043C\u0435\u0440 \u0438\u0441\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F" });
@@ -1164,7 +1166,7 @@
     return (features[model.key] || []).map((item) => item.view === "vehicle" ? { ...item, poster: model.hero, alt: model.name + " \u043D\u0430 \u0448\u0430\u0441\u0441\u0438 " + model.base } : item);
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/overview.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/overview.js
   var paint = {
     "ats-6-0-40-5557": [42, 38, 400],
     "ats-3-0-30-jac-n120": [54, 50, 440],
@@ -1398,7 +1400,7 @@
     };
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/story.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/story.js
   function mountManagerArt(block, button) {
     var path = block.querySelector(".next-page__path");
     var fromD = block.getAttribute("data-morph-from");
@@ -1597,7 +1599,7 @@
     }, true);
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/sections.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/sections.js
   function mountSections(root2, landing) {
     const find = (selector2) => root2.querySelector(selector2);
     const model = find("#model");
@@ -1700,7 +1702,7 @@
     return { schedule, menuHeight, dockHeight };
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/layout-profile.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/layout-profile.js
   function createLayoutProfile(root2) {
     const find = (selector2) => root2.querySelector(selector2);
     const dock = mountSections(root2, landing);
@@ -1724,7 +1726,7 @@
       const space = inside ? landing(target, inset() + menu) : rail + menu + 32;
       const offset2 = alignSection ? -rail - menu : -space - (section === find("#overview") ? 12 : 0);
       const mode = section.id === "comparison" ? "compare" : section.id;
-      history.replaceState(history.state, "", location.hash.split("/")[0] + (top ? "" : "/" + mode));
+      history.replaceState(history.state, "", window.offlineCatalogHash().split("/")[0] + (top ? "" : "/" + mode));
       if (top) {
         if (window.lenis) window.lenis.scrollTo(0, { duration: 0.85, immediate: reduced });
         else window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
@@ -1760,7 +1762,7 @@
     return { capture, offset, jump, schedule: dock.schedule, compact };
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/layout-plates.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/layout-plates.js
   var tie = (text) => String(text).replace(/(^|\s)(с|и|в|к|на|за|по|№) /gi, "$1$2\xA0").replace(/(\d) (?=\S)/g, "$1\xA0");
   function span(className, text) {
     const node = document.createElement("span");
@@ -1885,7 +1887,7 @@
     };
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/plates.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/plates.js
   function preparePlates2(compact, full) {
     const render = preparePlates(compact, full);
     const common = compact.querySelector(".machine-packages__common");
@@ -1919,7 +1921,7 @@
     };
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/compare.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/compare.js
   function element2(tag, value = "", className = "") {
     const node = document.createElement(tag);
     node.className = className;
@@ -2068,7 +2070,7 @@
     new ResizeObserver(syncControls).observe(matrix);
     const submit = dialog.querySelector("[data-apply-comparison]");
     function restore(keepPosition = false) {
-      const [route, ids = ""] = location.hash.slice(1).split("/");
+      const [route, ids = ""] = window.offlineCatalogHash().slice(1).split("/");
       const list = route === "compare" ? [...new Set(ids.split(","))].map((id) => byKey.get(id)).filter(Boolean) : [];
       if (!list.length) {
         if (dialog.open) dialog.close();
@@ -2233,7 +2235,7 @@
     return { attach, remove };
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/tools.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/tools.js
   function makeSheet(phone) {
     const dialog = document.createElement("dialog");
     dialog.className = "machine-sheet";
@@ -2341,7 +2343,7 @@
     };
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/profile.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/profile.js
   function mountProfileCard(root2) {
     const aside = root2.querySelector(".machine-profile__aside");
     const template = document.getElementById("deck-model");
@@ -2445,7 +2447,7 @@
     return { ...layout, render };
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/deck.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/deck.js
   var plural = new Intl.PluralRules("ru");
   var countModels = (n) => n + " " + { one: "\u043C\u043E\u0434\u0435\u043B\u044C", few: "\u043C\u043E\u0434\u0435\u043B\u0438", many: "\u043C\u043E\u0434\u0435\u043B\u0435\u0439" }[plural.select(n)];
   function initDeck(panorama, results2) {
@@ -2802,7 +2804,7 @@
         const [prepared] = await Promise.all([panorama.prepare(model), collect(slot)]);
         if (!dialog.open || !slot.isConnected) return;
         panorama.pick(model, prepared);
-      } else if (panorama?.model && location.hash.endsWith("/deck")) {
+      } else if (panorama?.model && window.offlineCatalogHash().endsWith("/deck")) {
         panorama.pick(panorama.model);
       }
       scene2?.classList.remove("is-covered");
@@ -2963,7 +2965,7 @@
     };
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/request-form.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/request-form.js
   document.querySelectorAll("form.form:not(.form--request)").forEach(initFormValidation);
   function formatPhone(field) {
     const raw = field.value;
@@ -3084,7 +3086,7 @@
     return resetSubmission;
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/request.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/request.js
   function initRequests(dialog, getModel) {
     const form = dialog.querySelector("form");
     const fields = form.elements;
@@ -3299,7 +3301,7 @@
     return { close: () => show(false), summary };
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/selection.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/selection.js
   var catalog = new URL("/catalog/", new URL(window.OFFLINE_ROOT, location.href).href);
   async function homeCatalog() {
     const response = await fetch(catalog);
@@ -3622,7 +3624,7 @@
     return ready;
   }
 
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/catalog/machine.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/catalog/machine.js
   var root = document.querySelector(".machine-page");
   var profile = createProfile(root, storyRenderer(root, results));
   var scene = createScene(root, profile);

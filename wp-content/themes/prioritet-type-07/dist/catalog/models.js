@@ -95,7 +95,7 @@ const catalogVehicle = (() => {
     model.category = data.category.split(' ')[0]
     model.make = data.chassis
     model.lift = Number(ladder || number('выдвижная стрела')) || null
-    model.brandURL = '?chassis='+encodeURIComponent(model.make)+'#catalog-results'
+    model.brandURL = window.offlineCatalogURL()+'?chassis='+encodeURIComponent(model.make)+'#catalog-results'
     if (model.make === 'sollers') {
       model.logo = (new URL(window.OFFLINE_ROOT+"wp-content/themes/prioritet-type-07/catalog/media/chassis-sollers.svg",location.href).href)
     } else if (['kamaz','jac','gaz','ural','amt'].includes(model.make)) {
