@@ -543,6 +543,8 @@
     field.setSelectionRange(caret, caret);
   }
   function initFormValidation(form) {
+    if (form.dataset.prioritetValidated === "true") return;
+    form.dataset.prioritetValidated = "true";
     const { phone, email, inn } = form.elements;
     const names = form.querySelectorAll('[name="name"], [name="surname"]');
     for (const field of names) {
@@ -776,7 +778,9 @@
       open(options);
       sheet.summary(options.count);
     }
-    return { open, inline, snapshot, restore };
+    const api = { open, inline, snapshot, restore };
+    window.PrioritetQuoteApi = api;
+    return api;
   }
   function selectionSheet(panel, body, form) {
     const deck = panel.closest("dialog");
@@ -1394,6 +1398,7 @@
   // prioritet-pro/wp-content/themes/prioritet-type-07/dist/home.js
   var page = document.querySelector(".home-page");
   var ready = initSelection();
+  window.PrioritetCatalogReady = ready;
   var filters = [...page.querySelectorAll(".home-category[data-category]")];
   var match = page.querySelector(".home-match");
   var track = page.querySelector(".home-stock__list");
@@ -1471,7 +1476,8 @@
     const { doc, year, forModel } = button.dataset;
     try {
       const { models, request } = await ready;
-      const model = forModel !== void 0 && models.find((m) => m.key === modelLink.hash.slice(1));
+      const target = new URL(modelLink.href);
+      const model = forModel !== void 0 && models.find((m) => m.key === target.hash.slice(1) || new URL(window.offlineProductURL(m.key)).pathname.replace(/index\.html$/, "") === target.pathname.replace(/index\.html$/, ""));
       if (forModel !== void 0 && !model) return location.assign(modelLink.href);
       request.open({ doc, year, models: model ? [model] : [] });
     } catch (error) {

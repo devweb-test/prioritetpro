@@ -2,6 +2,19 @@
 (() => {
   'use strict';
   const root = new URL(window.OFFLINE_ROOT || './', location.href);
+  const enhancementVersion=new URL(document.currentScript.src).searchParams.get('v')||'1';
+  let nativeQuoteReady;
+  function loadNativeQuote(){
+    if(window.PrioritetOpenQuote)return Promise.resolve();
+    if(!nativeQuoteReady)nativeQuoteReady=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src=new URL('wp-content/themes/prioritet-type-07/dist/native-quote.offline.js?v='+enhancementVersion,root).href;
+      script.onload=resolve;
+      script.onerror=()=>{nativeQuoteReady=null;reject(new Error('Не удалось открыть форму КП'));};
+      document.head.append(script);
+    });
+    return nativeQuoteReady;
+  }
   const icon = path => '<svg class="pro-icon" aria-hidden="true" viewBox="0 0 24 24">' + path + '</svg>';
   const closeIcon = icon('<path d="m6 6 12 12M6 18 18 6"/>');
   const translations = {
@@ -27,7 +40,11 @@
   }
   let dialog;
   let returnFocus;
-  function openInquiry(mode, context) {
+  async function openInquiry(mode, context) {
+    if(mode==='quote'){
+      await loadNativeQuote();
+      return window.PrioritetOpenQuote(context);
+    }
     if (!dialog) {
       dialog = document.createElement('dialog');
       dialog.className = 'pro-dialog';
@@ -72,7 +89,9 @@
       else menu.close();
     }
     const selection = document.querySelector('[data-pro-selection]');
-    openInquiry(button.dataset.proRequest, button.dataset.proModel || (button.hasAttribute('data-pro-use-selection') ? selection?.textContent : ''));
+    openInquiry(button.dataset.proRequest, button.dataset.proModel || (button.hasAttribute('data-pro-use-selection') ? selection?.textContent : '')).catch(()=>{
+      location.href=new URL('contacts/',root).href;
+    });
   });
   // Capture before the snapshot's document-level demo-form handler.
   window.addEventListener('submit',event => {

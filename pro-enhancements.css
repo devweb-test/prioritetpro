@@ -25,10 +25,10 @@
 .pro-water-metric b{font:500 clamp(4rem,7vw,6.8rem)/1 var(--font-ex);letter-spacing:-.05em}
 .pro-water-metric span{font:400 1.7rem/1 var(--font-ex)}
 .pro-water-liters{margin-top:.65rem;color:#cfd2d6}
-.pro-tank{position:relative;overflow:hidden;height:5.5rem;margin-block:1.4rem;border:1px solid #cdb7a180;clip-path:polygon(0 0,calc(100% - .8rem) 0,100% .8rem,100% 100%,0 100%)}
-.pro-tank__water{position:absolute;inset:auto 0 0;height:var(--water-level,60%);background:linear-gradient(180deg,#cdb7a1b3,#bea08733);border-top:2px solid var(--gold-light);transition:height .3s}
-.pro-tank:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(20% - 1px),#ffffff24 calc(20% - 1px),#ffffff24 20%)}
-.pro-water-range{display:block;width:100%;height:1.75rem;accent-color:var(--gold);cursor:pointer}
+.pro-tank{position:relative;overflow:hidden;height:5.5rem;margin-block:1.4rem;border:1px solid #8fb0c980;clip-path:polygon(0 0,calc(100% - .8rem) 0,100% .8rem,100% 100%,0 100%)}
+.pro-tank__water{position:absolute;inset:auto 0 0;height:var(--water-level,60%);background:linear-gradient(180deg,#9edaf0db,#3c99c6bf 25%,#266f99de);border-top:2px solid #c5f6ff90;box-shadow:inset 0 2px 2px #c5f6ff90;transition:height .3s}
+.pro-tank:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(20% - 1px),#daeaf335 calc(20% - 1px),#daeaf335 20%)}
+.pro-water-range{display:block;width:100%;height:1.75rem;accent-color:#7bcee8;cursor:pointer}
 .pro-capacity-controls{display:flex;flex-direction:column;gap:1.8rem;min-width:0}
 .pro-filter-options{display:flex;flex-wrap:wrap;gap:.6rem}
 .pro-filter-options button{min-width:2.9rem;min-height:2.65rem;padding:.55rem .85rem;border:1px solid #cfd2d657;background:transparent;color:#e3e5e8;font:500 .85rem/1.2 var(--font-ex);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
@@ -153,3 +153,26 @@ html:has(.pro-dialog[open]){overflow:hidden}
  .pro-model__actions{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.pro-model__image img,.pro-tank__water{transition:none}}
+/* Keep the actions in the navigation row on desktop and tablet. */
+@media(min-width:744px){
+ .site-logo+.header>.header__topbar>li{align-items:center}
+ .site-logo+.header>.header__topbar .menu-item>a{line-height:1.15}
+ .site-logo+.header>.header__topbar .header__lang{align-items:center;padding-bottom:0}
+ .site-logo+.header>.header__topbar .header__lang a{align-items:center;padding-bottom:.5rem}
+ .site-logo+.header>.header__topbar .header__search>a{bottom:0;height:2.5rem;display:flex;align-items:center}
+ .site-logo+.header>.header__topbar .header__burger button{top:50%;bottom:auto;height:2.5rem;transform:translate(-50%,-50%);place-items:center}
+ .header__topbar .header__phone{position:static;align-self:center!important;align-items:center!important;gap:.8rem;height:2.5rem!important;flex:none}
+ .header__topbar .pro-header-actions{position:static;display:flex;align-items:center;gap:.4rem;width:auto}
+ .header__topbar .pro-header-actions .pro-quick-button{min-height:2rem;padding:.45rem .6rem;font-size:.65rem;gap:.4rem;clip-path:polygon(0 0,calc(100% - .4rem) 0,100% .4rem,100% 100%,.4rem 100%,0 calc(100% - .4rem))}
+ .header__topbar .pro-header-actions .pro-icon{width:.9rem;height:.9rem}
+ .site-logo+.header>.header__topbar .header__phone>a{font-size:1.15rem}
+ .site-logo+.header>.header__topbar .header__search span{display:none}
+}
+@media(744px<=width<=1439px){
+ .site-logo+.header>.header__topbar .menu-item>a{font-size:.82rem}
+ .header__topbar .header__phone{gap:.65rem}
+}
+@media(744px<=width<=950px){
+ .site-logo+.header>.header__topbar .header__phone>a{position:relative;display:grid;place-items:center;width:2.5rem;height:2.5rem;overflow:hidden;font-size:0;color:transparent}
+ .site-logo+.header>.header__topbar .header__phone>a:before{content:"";position:absolute;inset:0;margin:auto;width:1.2rem;height:1.2rem;background:var(--gold);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.2 1z'/%3E%3C/svg%3E") center/contain no-repeat}
+}

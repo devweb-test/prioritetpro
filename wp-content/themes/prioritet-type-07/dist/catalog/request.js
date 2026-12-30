@@ -151,7 +151,9 @@ export function initRequests(dialog, getModel) {
     open(options)
     sheet.summary(options.count)
   }
-  return {open,inline,snapshot,restore}
+  const api = {open,inline,snapshot,restore}
+  window.PrioritetQuoteApi = api
+  return api
 }
 
 // On one-column layouts the existing form slides over the deck.

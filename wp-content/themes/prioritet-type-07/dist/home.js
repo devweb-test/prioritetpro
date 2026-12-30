@@ -2,6 +2,7 @@ import {initSelection} from "./catalog/selection.js"
 
 const page = document.querySelector('.home-page')
 const ready = initSelection()
+window.PrioritetCatalogReady = ready
 const filters = [...page.querySelectorAll('.home-category[data-category]')]
 const match = page.querySelector('.home-match')
 const track = page.querySelector('.home-stock__list')
@@ -81,7 +82,9 @@ page.addEventListener('click',async event => {
   const {doc,year,forModel} = button.dataset
   try {
     const {models,request} = await ready
-    const model = forModel !== undefined && models.find(m => m.key === modelLink.hash.slice(1))
+    const target = new URL(modelLink.href)
+    const model = forModel !== undefined && models.find(m => m.key === target.hash.slice(1) ||
+      new URL(window.offlineProductURL(m.key)).pathname.replace(/index\.html$/,'') === target.pathname.replace(/index\.html$/,''))
     if (forModel !== undefined && !model) return location.assign(modelLink.href)
     request.open({doc,year,models:model ? [model] : []})
   } catch (error) {

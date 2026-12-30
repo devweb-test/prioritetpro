@@ -28,6 +28,8 @@ function formatPhone(field) {
 }
 
 function initFormValidation(form) {
+  if (form.dataset.prioritetValidated === 'true') return;
+  form.dataset.prioritetValidated = 'true';
   const {phone, email, inn} = form.elements;
   const names = form.querySelectorAll('[name="name"], [name="surname"]');
   for (const field of names) {

@@ -2991,6 +2991,8 @@
     field.setSelectionRange(caret, caret);
   }
   function initFormValidation(form) {
+    if (form.dataset.prioritetValidated === "true") return;
+    form.dataset.prioritetValidated = "true";
     const { phone, email, inn } = form.elements;
     const names = form.querySelectorAll('[name="name"], [name="surname"]');
     for (const field of names) {
@@ -3224,7 +3226,9 @@
       open(options);
       sheet.summary(options.count);
     }
-    return { open, inline, snapshot, restore };
+    const api = { open, inline, snapshot, restore };
+    window.PrioritetQuoteApi = api;
+    return api;
   }
   function selectionSheet(panel, body, form) {
     const deck = panel.closest("dialog");

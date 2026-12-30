@@ -1,5 +1,5 @@
 (() => {
-  // prioritetmiass/.prioritet-pro-work/site/wp-content/themes/prioritet-type-07/dist/request-form.js
+  // prioritet-pro/wp-content/themes/prioritet-type-07/dist/request-form.js
   document.querySelectorAll("form.form:not(.form--request)").forEach(initFormValidation);
   function formatPhone(field) {
     const raw = field.value;
@@ -25,6 +25,8 @@
     field.setSelectionRange(caret, caret);
   }
   function initFormValidation(form) {
+    if (form.dataset.prioritetValidated === "true") return;
+    form.dataset.prioritetValidated = "true";
     const { phone, email, inn } = form.elements;
     const names = form.querySelectorAll('[name="name"], [name="surname"]');
     for (const field of names) {
